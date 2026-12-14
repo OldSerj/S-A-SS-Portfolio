@@ -8,21 +8,66 @@
     <link rel="stylesheet" href="../style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .site-card {
+            min-width: 0;
+        }
+
+        .site-preview-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+            background: #090909;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .site-preview-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .site-card:hover .site-preview-frame img {
+            transform: scale(1.03);
+        }
+
+        .site-card-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #fb923c;
+            margin-bottom: 0.5rem;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+    </div>
 
-    <nav class="navbar">
-        <a href="homepage.html" class="logo">S&A Smart Solution</a>
+    <nav class="navbar" id="navbar">
+        <a href="homepage.html" class="logo">
+            <span class="logo-mark">S&amp;A</span>
+            <span class="logo-text">Smart Solution</span>
+        </a>
         <div class="nav-controls">
             <div class="nav-links" id="navLinks">
                 <a href="homepage.html" data-en="Home" data-ro="Acasă">Acasă</a>
                 <div class="nav-dropdown">
-                    <button type="button" class="dropdown-toggle" id="dropdownToggle" data-en="Categories ▾"
-                        data-ro="Categorii ▾">Categorii ▾</button>
+                    <button type="button" class="dropdown-toggle" id="dropdownToggle" aria-expanded="false"
+                        data-en="Categories ▾" data-ro="Categorii ▾">Categorii ▾</button>
                     <div class="dropdown-menu" id="dropdownMenu">
-                        <a href="websites.html" data-en="Websites" data-ro="Site-uri">Site-uri</a>
+                        <a href="websites.html" class="nav-active" data-en="Websites" data-ro="Site-uri">Site-uri</a>
                         <a href="logos.html" data-en="Logos" data-ro="Logo-uri">Logo-uri</a>
                         <a href="videos.html" data-en="Videos" data-ro="Video-uri">Video-uri</a>
                     </div>
@@ -35,14 +80,7 @@
                     <span class="lang-btn" data-lang="en">EN</span>
                 </div>
             </div>
-            <label class="theme-switch" for="checkbox">
-                <input type="checkbox" id="checkbox" />
-                <div class="slider round">
-                    <span class="icon sun">☀️</span>
-                    <span class="icon moon">🌙</span>
-                </div>
-            </label>
-            <button class="hamburger" id="hamburger" aria-label="Menu">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -50,417 +88,598 @@
         </div>
     </nav>
 
-    <header class="page-header reveal">
-        <div class="product-symbol">&lt;/&gt;</div>
-        <h1 class="page-title" data-en="Websites & Web Apps" data-ro="Site-uri & Aplicații Web">Site-uri & Aplicații Web
-        </h1>
-        <p class="page-subtitle"
-            data-en="Selected web projects built with responsive layouts, clear user journeys, and booking or inquiry flows."
-            data-ro="Proiecte web realizate cu structură responsivă, parcurs clar pentru utilizator și fluxuri directe de contact sau programare.">
-            Proiecte web realizate cu structură responsivă, parcurs clar pentru utilizator și fluxuri directe de contact
-            sau programare.</p>
-    </header>
-<section class="work-section">
-        <h2 class="section-title reveal" data-en="Selected Websites" data-ro="Site-uri Realizate">Site-uri Realizate
-        </h2>
-        <div class="grid">
-            <a href="https://eclectic-smakager-3ad60f.netlify.app/" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/service-auto-mecanica-generala.png" alt="Service Auto & Mecanică Generală"
-                        loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Automotive" data-ro="Auto">Auto</span>
-                    <h3 data-en="Auto Service & Mechanics" data-ro="Service Auto & Mecanică Generală">Service Auto &
-                        Mecanică Generală</h3>
-                    <p data-en="Automotive repair and general mechanics website featuring a quick appointment booking bar by car brand, service type, and date."
-                        data-ro="Site pentru service auto și mecanică generală cu formular rapid de programare în funcție de marcă, serviciu și dată.">
-                        Site pentru service auto și mecanică generală cu formular rapid de programare în funcție de
-                        marcă, serviciu și dată.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
+    <main class="cards-stage" id="cardsStage">
 
-            <a href="https://gaftonadelin-spec.github.io/Petgrooming-saloon-demo/" target="_blank"
-                rel="noopener noreferrer" class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/petgrooming-saloon.png" alt="Salon Pet Grooming" loading="lazy">
+        <section class="stack-card stack-card--hero">
+            <header class="hero">
+                <div class="hero-main">
+                    <div class="discount-badge">
+                        <span class="scroll-cue-dot"></span>
+                        <span data-en="Websites & Web Apps" data-ro="Site-uri & Aplicații Web">Site-uri &amp; Aplicații
+                            Web</span>
+                    </div>
+                    <h1 class="hero-title" data-en="Websites & Web Apps" data-ro="Site-uri & Aplicații Web">Site-uri
+                        &amp; Aplicații Web</h1>
+                    <p class="hero-subtitle"
+                        data-en="Selected web projects built with responsive layouts, clear user journeys, and booking or inquiry flows."
+                        data-ro="Proiecte web realizate cu structură responsivă, parcurs clar pentru utilizator și fluxuri directe de contact sau programare.">
+                        Proiecte web realizate cu structură responsivă, parcurs clar pentru utilizator și fluxuri
+                        directe de contact sau programare.</p>
+                    <div class="hero-actions">
+                        <a href="#portfolio-websites" class="btn btn-primary" data-en="See Selected Websites ↓"
+                            data-ro="Vezi Site-urile Realizate ↓">Vezi Site-urile Realizate ↓</a>
+                        <a href="#contact" class="btn btn-ghost" data-en="Request a Website"
+                            data-ro="Cere un Site Web">Cere un Site Web</a>
+                    </div>
                 </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Pet Grooming" data-ro="Pet Grooming">Pet Grooming</span>
-                    <h3 data-en="Pet Grooming Salon" data-ro="Salon Pet Grooming">Salon Pet Grooming</h3>
-                    <p data-en="Pet grooming salon presentation site highlighting care services for dogs and cats, clear pricing, and booking details."
-                        data-ro="Site de prezentare pentru salon de pet grooming, cu servicii de îngrijire pentru câini și pisici, tarife și detalii de programare.">
-                        Site de prezentare pentru salon de pet grooming, cu servicii de îngrijire pentru câini și pisici,
-                        tarife și detalii de programare.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
 
-            <a href="https://gaftonadelin-spec.github.io/demo-tinichigerie/" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/demo-tinichigerie.png" alt="Tinichigerie & Vopsitorie Auto" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Bodywork & Paint" data-ro="Tinichigerie & Vopsitorie">Tinichigerie
-                        & Vopsitorie</span>
-                    <h3 data-en="Auto Bodywork & Paint Shop" data-ro="Tinichigerie & Vopsitorie Auto">Tinichigerie &
-                        Vopsitorie Auto</h3>
-                    <p data-en="Auto bodywork and paint workshop site covering dent repair, frame straightening, painting, and direct quote requests."
-                        data-ro="Site pentru atelier de tinichigerie și vopsitorie auto, cu reparații caroserie, îndreptare, vopsire și cereri rapide de ofertă.">
-                        Site pentru atelier de tinichigerie și vopsitorie auto, cu reparații caroserie, îndreptare,
-                        vopsire și cereri rapide de ofertă.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
+                <aside class="hero-panel" aria-label="Web Portfolio Overview">
+                    <div class="panel-header">
+                        <span class="panel-kicker" data-en="WEB PORTFOLIO" data-ro="PORTOFOLIU WEB">PORTOFOLIU
+                            WEB</span>
+                        <span class="panel-status" data-en="19 Live Projects" data-ro="19 Proiecte Live">19 Proiecte
+                            Live</span>
+                    </div>
+                    <div class="panel-metrics">
+                        <div class="metric-item">
+                            <span class="metric-value">19</span>
+                            <span class="metric-label" data-en="Published Sites" data-ro="Site-uri Realizate">Site-uri
+                                Realizate</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">03</span>
+                            <span class="metric-label" data-en="Build Phases" data-ro="Etape de Execuție">Etape de
+                                Execuție</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">-20%</span>
+                            <span class="metric-label" data-en="Early Client Benefit" data-ro="Reducere Primii Clienți">Reducere
+                                Primii Clienți</span>
+                        </div>
+                    </div>
+                    <div class="panel-tags">
+                        <a href="websites.html" class="panel-tag" data-en="Websites" data-ro="Site-uri">Site-uri</a>
+                        <a href="logos.html" class="panel-tag" data-en="Logos" data-ro="Logo-uri">Logo-uri</a>
+                        <a href="videos.html" class="panel-tag" data-en="Videos" data-ro="Video-uri">Video-uri</a>
+                    </div>
+                </aside>
+            </header>
+        </section>
 
-            <a href="https://gaftonadelin-spec.github.io/Casavi-systems-demo/" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/casavi-systems.png" alt="Casavi Systems" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Systems & Tech" data-ro="Sisteme & Tehnologie">Sisteme &
-                        Tehnologie</span>
-                    <h3 data-en="Casavi Systems" data-ro="Casavi Systems">Casavi Systems</h3>
-                    <p data-en="Presentation website for Casavi Systems focused on clear solution overviews, structured sections, and direct inquiries."
-                        data-ro="Site de prezentare pentru Casavi Systems, axat pe prezentarea clară a soluțiilor, structură aerisită și solicitări directe.">
-                        Site de prezentare pentru Casavi Systems, axat pe prezentarea clară a soluțiilor, structură
-                        aerisită și solicitări directe.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://shimmering-frangipane-e28810.netlify.app" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/hiven.png" alt="HIVEN Florărie Artizanală" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Artisan Florist" data-ro="Florărie Artizanală">Florărie
-                        Artizanală</span>
-                    <h3 data-en="HIVEN" data-ro="HIVEN">HIVEN</h3>
-                    <p data-en="Artisan florist presentation website showcasing hand-crafted bouquets, curated floral collections, and direct online orders."
-                        data-ro="Site de prezentare pentru florărie artizanală, cu buchete compuse manual, colecții florale și comenzi directe.">
-                        Site de prezentare pentru florărie artizanală, cu buchete compuse manual, colecții florale și
-                        comenzi directe.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://spontaneous-queijadas-0daa4c.netlify.app/" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/fixlab-gsm.png" alt="FixLab GSM" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="GSM & Tech Repair" data-ro="Service GSM">Service GSM</span>
-                    <h3 data-en="FixLab GSM" data-ro="FixLab GSM">FixLab GSM</h3>
-                    <p data-en="Modern dark-themed website for a professional GSM repair service in Timișoara, built for fast quotes and direct contact."
-                        data-ro="Site modern pentru un service GSM profesional din Timișoara dedicat reparațiilor rapide, precise și cu garanție.">
-                        Site modern pentru un service GSM profesional din Timișoara dedicat reparațiilor rapide, precise
-                        și cu garanție.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://harmonious-meringue-5d5261.netlify.app/" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/aqppmcar-cosmetics.png" alt="Aqppmcar Cosmetică Auto" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Auto Detailing" data-ro="Detailing Auto">Detailing Auto</span>
-                    <h3 data-en="Aqppmcar Cosmetică Auto" data-ro="Aqppmcar Cosmetică Auto">Aqppmcar Cosmetică Auto</h3>
-                    <p data-en="Auto detailing and car care platform in Timișoara highlighting interior cleaning, polishing, certified window tinting, and quote requests."
-                        data-ro="Platformă pentru centru de detailing și cosmetică auto din Timișoara, cu prezentarea serviciilor și formular de cerere ofertă.">
-                        Platformă pentru centru de detailing și cosmetică auto din Timișoara, cu prezentarea serviciilor
-                        și formular de cerere ofertă.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://gaftonadelin-spec.github.io/Vulcanizare-autozian-arad/" target="_blank"
-                rel="noopener noreferrer" class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/vulcanizare-auto.png" alt="Vulcanizare Autozian Arad" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Automotive" data-ro="Auto">Auto</span>
-                    <h3 data-en="Vulcanizare Autozian Arad" data-ro="Vulcanizare Autozian Arad">Vulcanizare Autozian
-                        Arad</h3>
-                    <p data-en="Local tire service and automotive care website featuring clear service details, location access, and direct phone contact."
-                        data-ro="Site de prezentare pentru service roți și vulcanizare în Arad, cu servicii clare, localizare rapidă și contact telefonic direct.">
-                        Site de prezentare pentru service roți și vulcanizare în Arad, cu servicii clare, localizare
-                        rapidă și contact telefonic direct.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://gaftonadelin-spec.github.io/Rafido-car-demo/" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/rafido-car.png" alt="Rafido Car" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Automotive" data-ro="Auto">Auto</span>
-                    <h3 data-en="Rafido Car" data-ro="Rafido Car">Rafido Car</h3>
-                    <p data-en="Tire service and wheel workshop website in Arad featuring online slot booking, tire quote requests, and transparent pricing."
-                        data-ro="Site pentru vulcanizare și service roți în Arad, cu programare online pe elevator, cerere ofertă anvelope și tarife transparente.">
-                        Site pentru vulcanizare și service roți în Arad, cu programare online pe elevator, cerere ofertă
-                        anvelope și tarife transparente.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://gaftonadelin-spec.github.io/demo-instalator/" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/demo-instalator.png" alt="Servicii Instalații" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Plumbing & Installations" data-ro="Instalații">Instalații</span>
-                    <h3 data-en="Plumbing & Heating Demo" data-ro="Servicii Instalații">Servicii Instalații</h3>
-                    <p data-en="Presentation website for plumbing and installation services, structured for quick quote requests and urgent calls."
-                        data-ro="Site de prezentare pentru servicii de instalații, structurat pentru solicitări rapide de ofertă și apeluri directe.">
-                        Site de prezentare pentru servicii de instalații, structurat pentru solicitări rapide de ofertă
-                        și apeluri directe.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://oldserj.github.io/Site-Prezentare-GLOBAL-CIVIC-CONSTRUCT/" target="_blank"
-                rel="noopener noreferrer" class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/global-civic-construct.png" alt="Global Civic Construct" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Construction & Civil Engineering"
-                        data-ro="Construcții & Inginerie">Construcții & Inginerie</span>
-                    <h3 data-en="Global Civic Construct" data-ro="Global Civic Construct">Global Civic Construct</h3>
-                    <p data-en="Corporate presentation website for a construction company. Focused on clear service presentation, trust, and direct client inquiries."
-                        data-ro="Site de prezentare corporate pentru o companie de construcții. Focus pe prezentarea clară a serviciilor, încredere și solicitări directe.">
-                        Site de prezentare corporate pentru o companie de construcții. Focus pe prezentarea clară a
-                        serviciilor, încredere și solicitări directe.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://tourmaline-genie-a2d260.netlify.app/" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/demo-designer-angela.png" alt="Angela Pop — Design Portfolio" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Design Portfolio" data-ro="Portofoliu Design">Portofoliu
-                        Design</span>
-                    <h3 data-en="Angela Pop Tailoring" data-ro="Angela Pop Croitorie">Angela Pop Croitorie</h3>
-                    <p data-en="Designer portfolio website presenting visual work, creative services, and direct contact details."
-                        data-ro="Site de portofoliu pentru designer, cu prezentarea lucrărilor, serviciilor creative și date de contact direct.">
-                        Site de portofoliu pentru designer, cu prezentarea lucrărilor, serviciilor creative și date de
-                        contact direct.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://oldserj.github.io/Site-Prezentare-Coclean" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/coclean.png" alt="Coclean" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Cleaning Services" data-ro="Servicii Curățenie">Servicii
-                        Curățenie</span>
-                    <h3 data-en="Coclean" data-ro="Coclean">Coclean</h3>
-                    <p data-en="Presentation website for Coclean cleaning services with clear service sections and quick booking or inquiry options."
-                        data-ro="Site de prezentare pentru serviciile de curățenie Coclean, cu secțiuni clare și contact rapid pentru solicitări.">
-                        Site de prezentare pentru serviciile de curățenie Coclean, cu secțiuni clare și contact rapid
-                        pentru solicitări.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://oldserj.github.io/Site-Prezentare-Teddy-Clean" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/teddy-clean.png" alt="Teddy Clean" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Cleaning Services" data-ro="Servicii Curățenie">Servicii
-                        Curățenie</span>
-                    <h3 data-en="Teddy Clean" data-ro="Teddy Clean">Teddy Clean</h3>
-                    <p data-en="Cleaning service presentation website highlighting available packages, reliability, and direct customer contact."
-                        data-ro="Site de prezentare pentru servicii de curățenie Teddy Clean, cu pachete de servicii și contact direct.">
-                        Site de prezentare pentru servicii de curățenie Teddy Clean, cu pachete de servicii și contact
-                        direct.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://oldserj.github.io/Site-Prezentare-BELLAS-SWEETS-FLOWERS/" target="_blank"
-                rel="noopener noreferrer" class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/bellas-sweets-and-flowers.png" alt="Bella's Sweets & Flowers" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Events & Floral Design"
-                        data-ro="Evenimente & Florărie">Evenimente & Florărie</span>
-                    <h3 data-en="Bella's Sweets & Flowers" data-ro="Bella's Sweets & Flowers">Bella's Sweets & Flowers
-                    </h3>
-                    <p data-en="Visually engaging presentation platform for artisan sweets, optimized for mobile browsing and quick orders."
-                        data-ro="Platformă vizuală de prezentare pentru dulciuri artizanale, optimizată pentru mobil și comenzi rapide.">
-                        Platformă vizuală de prezentare pentru dulciuri artizanale, optimizată
-                        pentru mobil și comenzi rapide.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://oldserj.github.io/Site-Prezentare-FRITEC-SERVICE/" target="_blank"
-                rel="noopener noreferrer" class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/fritec-service.png" alt="Fritec Service" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Technical Services" data-ro="Service & Mentenanță">Service &
-                        Mentenanță</span>
-                    <h3 data-en="Fritec Service" data-ro="Fritec Service">Fritec Service</h3>
-                    <p data-en="Dedicated service presentation website with clear intervention details, equipment coverage, and direct contact options."
-                        data-ro="Site dedicat serviciilor tehnice, cu prezentare clară a intervențiilor, echipamentelor și opțiunilor de contact rapid.">
-                        Site dedicat serviciilor tehnice, cu prezentare clară a intervențiilor, echipamentelor și
-                        opțiunilor de contact rapid.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://oldserj.github.io/Site-Prezentare-Electrician-Auto/" target="_blank"
-                rel="noopener noreferrer" class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/electrician-auto.png" alt="Electrician Auto" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Automotive" data-ro="Auto">Auto</span>
-                    <h3 data-en="Auto Electrician & Diagnostics" data-ro="Electrician Auto">Electrician Auto</h3>
-                    <p data-en="Automotive electrical repair and computer diagnostics presentation website with clear service coverage and direct appointment contact."
-                        data-ro="Site de prezentare pentru servicii de electrică auto și diagnoză computerizată, cu prezentare clară a intervențiilor și contact rapid.">
-                        Site de prezentare pentru servicii de electrică auto și diagnoză computerizată, cu prezentare
-                        clară a intervențiilor și contact rapid.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://oldserj.github.io/Site-Prezentare-SOLALY-TATOOS/" target="_blank" rel="noopener noreferrer"
-                class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/solaly-tattoos.png" alt="Solaly Tattoos" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Tattoo Studio & Art" data-ro="Salon Tatuaje & Artă">Salon Tatuaje
-                        & Artă</span>
-                    <h3 data-en="Solaly Tattoos" data-ro="Solaly Tattoos">Solaly Tattoos</h3>
-                    <p data-en="Tattoo studio presentation website featuring artist portfolio galleries, hygiene standards, and direct session booking."
-                        data-ro="Site de prezentare pentru salon de tatuaje, cu galerie de lucrări, detalii despre igienă și programări directe pentru ședințe.">
-                        Site de prezentare pentru salon de tatuaje, cu galerie de lucrări, detalii despre igienă și
-                        programări directe pentru ședințe.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-
-            <a href="https://oldserj.github.io/Site-Prezentare-CABINET-STOMATOLOGIC-32/" target="_blank"
-                rel="noopener noreferrer" class="project-card reveal">
-                <div class="project-image">
-                    <img src="../media/cabinet-stomatologic.png" alt="Cabinet Stomatologic" loading="lazy">
-                </div>
-                <div class="project-content">
-                    <span class="project-tag" data-en="Medical" data-ro="Medical">Medical</span>
-                    <h3 data-en="Cabinet Stomatologic" data-ro="Cabinet Stomatologic">Cabinet Stomatologic</h3>
-                    <p data-en="Clean, trust-building dental clinic website featuring clear treatment details, team presentation, and streamlined appointment booking."
-                        data-ro="Site medical curat care inspiră încredere, cu detalii clare despre tratamente, prezentarea echipei și sistem rapid de programări.">
-                        Site medical curat care inspiră încredere, cu detalii clare despre tratamente, prezentarea
-                        echipei și sistem rapid de programări.</p>
-                    <span class="project-link" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
-                        Live ↗</span>
-                </div>
-            </a>
-        </div>
-    </section>
-
-    <section id="workflow-websites" class="workflow-section">
-        <h2 class="section-title reveal" data-en="How We Build Websites" data-ro="Cum Lucrăm la Site-uri">Cum Lucrăm la
-            Site-uri</h2>
-        <div class="workflow-card reveal">
-            <div class="workflow-header">
-                <span class="workflow-badge">&lt;/&gt;</span>
-                <h3 data-en="From Concept to Live Deployment" data-ro="De la Structură la Publicare">De la Structură la
-                    Publicare</h3>
+        <section id="portfolio-websites" class="stack-card stack-card--products products-section">
+            <div class="section-head">
+                <h2 class="section-title" data-en="Selected Websites" data-ro="Site-uri Realizate">Site-uri Realizate
+                </h2>
+                <p class="section-lead"
+                    data-en="Selected web projects built with responsive layouts, clear user journeys, and booking or inquiry flows."
+                    data-ro="Proiecte web realizate cu structură responsivă, parcurs clar pentru utilizator și fluxuri directe de contact sau programare.">
+                    Proiecte web realizate cu structură responsivă, parcurs clar pentru utilizator și fluxuri directe de
+                    contact sau programare.</p>
             </div>
-            <ul class="workflow-steps">
-                <li data-en="<strong>Discovery & Wireframe:</strong> We define goals, sections, and calls-to-action."
-                    data-ro="<strong>Analiză & Structură:</strong> Stabilim obiectivele, secțiunile și butoanele de acțiune.">
-                    <strong>Analiză & Structură:</strong> Stabilim obiectivele, secțiunile și butoanele de acțiune.
-                </li>
-                <li data-en="<strong>Front-End & Responsiveness:</strong> We build clean semantic markup, styles, and interactive controls."
-                    data-ro="<strong>Cod & Responsivitate:</strong> Scriem structură curată, stiluri adaptate pe ecrane și interacțiuni fluide.">
-                    <strong>Cod & Responsivitate:</strong> Scriem structură curată, stiluri adaptate pe ecrane și
-                    interacțiuni fluide.
-                </li>
-                <li data-en="<strong>Testing & Launch:</strong> We verify mobile layout, links, and load performance before going live."
-                    data-ro="<strong>Testare & Lansare:</strong> Verificăm afișarea pe mobil, link-urile și viteza înainte de publicare.">
-                    <strong>Testare & Lansare:</strong> Verificăm afișarea pe mobil, link-urile și viteza înainte de
-                    publicare.
-                </li>
-            </ul>
-        </div>
-    </section>
+            <div class="grid">
+                <a href="https://eclectic-smakager-3ad60f.netlify.app/" target="_blank" rel="noopener noreferrer"
+                    class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">01</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/service-auto-mecanica-generala.png"
+                                alt="Service Auto & Mecanică Generală" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Automotive" data-ro="Auto">Auto</span>
+                        <h3 data-en="Auto Service & Mechanics" data-ro="Service Auto & Mecanică Generală">Service Auto
+                            &amp; Mecanică Generală</h3>
+                        <p data-en="Automotive repair and general mechanics website featuring a quick appointment booking bar by car brand, service type, and date."
+                            data-ro="Site pentru service auto și mecanică generală cu formular rapid de programare în funcție de marcă, serviciu și dată.">
+                            Site pentru service auto și mecanică generală cu formular rapid de programare în funcție de
+                            marcă, serviciu și dată.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
 
-    <section id="contact" class="contact-section reveal">
-        <h2 data-en="Need a website for your business?" data-ro="Ai nevoie de un site pentru afacerea ta?">Ai nevoie de
-            un site pentru afacerea ta?</h2>
-        <p class="contact-sub" data-en="Reach out directly by phone, WhatsApp, or email."
-            data-ro="Contactează-ne direct prin telefon, WhatsApp sau email.">Contactează-ne direct prin telefon,
-            WhatsApp sau email.</p>
-        <div class="contact-buttons">
-            <a href="tel:0745171506" class="btn btn-primary" data-en="📞 Call now: 0745 171 506"
-                data-ro="📞 Sună acum: 0745 171 506">📞 Sună acum: 0745 171 506</a>
-            <a href="https://wa.me/40745171506" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"
-                data-en="💬 Message on WhatsApp" data-ro="💬 Scrie pe WhatsApp">💬 Scrie pe WhatsApp</a>
-        </div>
-        <p class="email-text"
-            data-en="Or send us an email at: <br> <a href='mailto:office.sasmartsolution@gmail.com'>office.sasmartsolution@gmail.com</a>"
-            data-ro="Sau trimite-ne un email la: <br> <a href='mailto:office.sasmartsolution@gmail.com'>office.sasmartsolution@gmail.com</a>">
-            Sau trimite-ne un email la: <br> <a
-                href="mailto:office.sasmartsolution@gmail.com">office.sasmartsolution@gmail.com</a></p>
-    </section>
+                <a href="https://gaftonadelin-spec.github.io/Petgrooming-saloon-demo/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">02</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/petgrooming-saloon.png" alt="Salon Pet Grooming" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Pet Grooming" data-ro="Pet Grooming">Pet Grooming</span>
+                        <h3 data-en="Pet Grooming Salon" data-ro="Salon Pet Grooming">Salon Pet Grooming</h3>
+                        <p data-en="Pet grooming salon presentation site highlighting care services for dogs and cats, clear pricing, and booking details."
+                            data-ro="Site de prezentare pentru salon de pet grooming, cu servicii de îngrijire pentru câini și pisici, tarife și detalii de programare.">
+                            Site de prezentare pentru salon de pet grooming, cu servicii de îngrijire pentru câini și
+                            pisici, tarife și detalii de programare.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://gaftonadelin-spec.github.io/demo-tinichigerie/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">03</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/demo-tinichigerie.png" alt="Tinichigerie & Vopsitorie Auto"
+                                loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Bodywork & Paint"
+                            data-ro="Tinichigerie & Vopsitorie">Tinichigerie &amp; Vopsitorie</span>
+                        <h3 data-en="Auto Bodywork & Paint Shop" data-ro="Tinichigerie & Vopsitorie Auto">Tinichigerie
+                            &amp; Vopsitorie Auto</h3>
+                        <p data-en="Auto bodywork and paint workshop site covering dent repair, frame straightening, painting, and direct quote requests."
+                            data-ro="Site pentru atelier de tinichigerie și vopsitorie auto, cu reparații caroserie, îndreptare, vopsire și cereri rapide de ofertă.">
+                            Site pentru atelier de tinichigerie și vopsitorie auto, cu reparații caroserie, îndreptare,
+                            vopsire și cereri rapide de ofertă.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://gaftonadelin-spec.github.io/Casavi-systems-demo/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">04</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/casavi-systems.png" alt="Casavi Systems" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Systems & Tech" data-ro="Sisteme & Tehnologie">Sisteme
+                            &amp; Tehnologie</span>
+                        <h3 data-en="Casavi Systems" data-ro="Casavi Systems">Casavi Systems</h3>
+                        <p data-en="Presentation website for Casavi Systems focused on clear solution overviews, structured sections, and direct inquiries."
+                            data-ro="Site de prezentare pentru Casavi Systems, axat pe prezentarea clară a soluțiilor, structură aerisită și solicitări directe.">
+                            Site de prezentare pentru Casavi Systems, axat pe prezentarea clară a soluțiilor, structură
+                            aerisită și solicitări directe.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://shimmering-frangipane-e28810.netlify.app" target="_blank" rel="noopener noreferrer"
+                    class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">05</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/hiven.png" alt="HIVEN Florărie Artizanală" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Artisan Florist" data-ro="Florărie Artizanală">Florărie
+                            Artizanală</span>
+                        <h3 data-en="HIVEN" data-ro="HIVEN">HIVEN</h3>
+                        <p data-en="Artisan florist presentation website showcasing hand-crafted bouquets, curated floral collections, and direct online orders."
+                            data-ro="Site de prezentare pentru florărie artizanală, cu buchete compuse manual, colecții florale și comenzi directe.">
+                            Site de prezentare pentru florărie artizanală, cu buchete compuse manual, colecții florale
+                            și comenzi directe.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://spontaneous-queijadas-0daa4c.netlify.app/" target="_blank" rel="noopener noreferrer"
+                    class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">06</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/fixlab-gsm.png" alt="FixLab GSM" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="GSM & Tech Repair" data-ro="Service GSM">Service GSM</span>
+                        <h3 data-en="FixLab GSM" data-ro="FixLab GSM">FixLab GSM</h3>
+                        <p data-en="Modern dark-themed website for a professional GSM repair service in Timișoara, built for fast quotes and direct contact."
+                            data-ro="Site modern pentru un service GSM profesional din Timișoara dedicat reparațiilor rapide, precise și cu garanție.">
+                            Site modern pentru un service GSM profesional din Timișoara dedicat reparațiilor rapide,
+                            precise și cu garanție.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://harmonious-meringue-5d5261.netlify.app/" target="_blank" rel="noopener noreferrer"
+                    class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">07</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/aqppmcar-cosmetics.png" alt="Aqppmcar Cosmetică Auto" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Auto Detailing" data-ro="Detailing Auto">Detailing
+                            Auto</span>
+                        <h3 data-en="Aqppmcar Cosmetică Auto" data-ro="Aqppmcar Cosmetică Auto">Aqppmcar Cosmetică Auto
+                        </h3>
+                        <p data-en="Auto detailing and car care platform in Timișoara highlighting interior cleaning, polishing, certified window tinting, and quote requests."
+                            data-ro="Platformă pentru centru de detailing și cosmetică auto din Timișoara, cu prezentarea serviciilor și formular de cerere ofertă.">
+                            Platformă pentru centru de detailing și cosmetică auto din Timișoara, cu prezentarea
+                            serviciilor și formular de cerere ofertă.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://gaftonadelin-spec.github.io/Vulcanizare-autozian-arad/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">08</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/vulcanizare-auto.png" alt="Vulcanizare Autozian Arad" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Automotive" data-ro="Auto">Auto</span>
+                        <h3 data-en="Vulcanizare Autozian Arad" data-ro="Vulcanizare Autozian Arad">Vulcanizare
+                            Autozian Arad</h3>
+                        <p data-en="Local tire service and automotive care website featuring clear service details, location access, and direct phone contact."
+                            data-ro="Site de prezentare pentru service roți și vulcanizare în Arad, cu servicii clare, localizare rapidă și contact telefonic direct.">
+                            Site de prezentare pentru service roți și vulcanizare în Arad, cu servicii clare, localizare
+                            rapidă și contact telefonic direct.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://gaftonadelin-spec.github.io/Rafido-car-demo/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">09</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/rafido-car.png" alt="Rafido Car" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Automotive" data-ro="Auto">Auto</span>
+                        <h3 data-en="Rafido Car" data-ro="Rafido Car">Rafido Car</h3>
+                        <p data-en="Tire service and wheel workshop website in Arad featuring online slot booking, tire quote requests, and transparent pricing."
+                            data-ro="Site pentru vulcanizare și service roți în Arad, cu programare online pe elevator, cerere ofertă anvelope și tarife transparente.">
+                            Site pentru vulcanizare și service roți în Arad, cu programare online pe elevator, cerere
+                            ofertă anvelope și tarife transparente.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://gaftonadelin-spec.github.io/demo-instalator/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">10</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/demo-instalator.png" alt="Servicii Instalații" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Plumbing & Installations"
+                            data-ro="Instalații">Instalații</span>
+                        <h3 data-en="Plumbing & Heating Demo" data-ro="Servicii Instalații">Servicii Instalații</h3>
+                        <p data-en="Presentation website for plumbing and installation services, structured for quick quote requests and urgent calls."
+                            data-ro="Site de prezentare pentru servicii de instalații, structurat pentru solicitări rapide de ofertă și apeluri directe.">
+                            Site de prezentare pentru servicii de instalații, structurat pentru solicitări rapide de
+                            ofertă și apeluri directe.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://oldserj.github.io/Site-Prezentare-GLOBAL-CIVIC-CONSTRUCT/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">11</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/global-civic-construct.png" alt="Global Civic Construct" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Construction & Civil Engineering"
+                            data-ro="Construcții & Inginerie">Construcții &amp; Inginerie</span>
+                        <h3 data-en="Global Civic Construct" data-ro="Global Civic Construct">Global Civic Construct</h3>
+                        <p data-en="Corporate presentation website for a construction company. Focused on clear service presentation, trust, and direct client inquiries."
+                            data-ro="Site de prezentare corporate pentru o companie de construcții. Focus pe prezentarea clară a serviciilor, încredere și solicitări directe.">
+                            Site de prezentare corporate pentru o companie de construcții. Focus pe prezentarea clară a
+                            serviciilor, încredere și solicitări directe.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://tourmaline-genie-a2d260.netlify.app/" target="_blank" rel="noopener noreferrer"
+                    class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">12</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/demo-designer-angela.png" alt="Angela Pop — Design Portfolio"
+                                loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Design Portfolio" data-ro="Portofoliu Design">Portofoliu
+                            Design</span>
+                        <h3 data-en="Angela Pop Tailoring" data-ro="Angela Pop Croitorie">Angela Pop Croitorie</h3>
+                        <p data-en="Designer portfolio website presenting visual work, creative services, and direct contact details."
+                            data-ro="Site de portofoliu pentru designer, cu prezentarea lucrărilor, serviciilor creative și date de contact direct.">
+                            Site de portofoliu pentru designer, cu prezentarea lucrărilor, serviciilor creative și date
+                            de contact direct.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://oldserj.github.io/Site-Prezentare-Coclean" target="_blank" rel="noopener noreferrer"
+                    class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">13</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/coclean.png" alt="Coclean" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Cleaning Services" data-ro="Servicii Curățenie">Servicii
+                            Curățenie</span>
+                        <h3 data-en="Coclean" data-ro="Coclean">Coclean</h3>
+                        <p data-en="Presentation website for Coclean cleaning services with clear service sections and quick booking or inquiry options."
+                            data-ro="Site de prezentare pentru serviciile de curățenie Coclean, cu secțiuni clare și contact rapid pentru solicitări.">
+                            Site de prezentare pentru serviciile de curățenie Coclean, cu secțiuni clare și contact
+                            rapid pentru solicitări.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://oldserj.github.io/Site-Prezentare-Teddy-Clean" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">14</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/teddy-clean.png" alt="Teddy Clean" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Cleaning Services" data-ro="Servicii Curățenie">Servicii
+                            Curățenie</span>
+                        <h3 data-en="Teddy Clean" data-ro="Teddy Clean">Teddy Clean</h3>
+                        <p data-en="Cleaning service presentation website highlighting available packages, reliability, and direct customer contact."
+                            data-ro="Site de prezentare pentru servicii de curățenie Teddy Clean, cu pachete de servicii și contact direct.">
+                            Site de prezentare pentru servicii de curățenie Teddy Clean, cu pachete de servicii și
+                            contact direct.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://oldserj.github.io/Site-Prezentare-BELLAS-SWEETS-FLOWERS/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">15</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/bellas-sweets-and-flowers.png" alt="Bella's Sweets & Flowers"
+                                loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Events & Floral Design"
+                            data-ro="Evenimente & Florărie">Evenimente &amp; Florărie</span>
+                        <h3 data-en="Bella's Sweets & Flowers" data-ro="Bella's Sweets & Flowers">Bella's Sweets &amp;
+                            Flowers</h3>
+                        <p data-en="Visually engaging presentation platform for artisan sweets, optimized for mobile browsing and quick orders."
+                            data-ro="Platformă vizuală de prezentare pentru dulciuri artizanale, optimizată pentru mobil și comenzi rapide.">
+                            Platformă vizuală de prezentare pentru dulciuri artizanale, optimizată pentru mobil și
+                            comenzi rapide.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://oldserj.github.io/Site-Prezentare-FRITEC-SERVICE/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">16</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/fritec-service.png" alt="Fritec Service" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Technical Services"
+                            data-ro="Service & Mentenanță">Service &amp; Mentenanță</span>
+                        <h3 data-en="Fritec Service" data-ro="Fritec Service">Fritec Service</h3>
+                        <p data-en="Dedicated service presentation website with clear intervention details, equipment coverage, and direct contact options."
+                            data-ro="Site dedicat serviciilor tehnice, cu prezentare clară a intervențiilor, echipamentelor și opțiunilor de contact rapid.">
+                            Site dedicat serviciilor tehnice, cu prezentare clară a intervențiilor, echipamentelor și
+                            opțiunilor de contact rapid.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://oldserj.github.io/Site-Prezentare-Electrician-Auto/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">17</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/electrician-auto.png" alt="Electrician Auto" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Automotive" data-ro="Auto">Auto</span>
+                        <h3 data-en="Auto Electrician & Diagnostics" data-ro="Electrician Auto">Electrician Auto</h3>
+                        <p data-en="Automotive electrical repair and computer diagnostics presentation website with clear service coverage and direct appointment contact."
+                            data-ro="Site de prezentare pentru servicii de electrică auto și diagnoză computerizată, cu prezentare clară a intervențiilor și contact rapid.">
+                            Site de prezentare pentru servicii de electrică auto și diagnoză computerizată, cu
+                            prezentare clară a intervențiilor și contact rapid.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://oldserj.github.io/Site-Prezentare-SOLALY-TATOOS/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">18</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/solaly-tattoos.png" alt="Solaly Tattoos" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Tattoo Studio & Art"
+                            data-ro="Salon Tatuaje & Artă">Salon Tatuaje &amp; Artă</span>
+                        <h3 data-en="Solaly Tattoos" data-ro="Solaly Tattoos">Solaly Tattoos</h3>
+                        <p data-en="Tattoo studio presentation website featuring artist portfolio galleries, hygiene standards, and direct session booking."
+                            data-ro="Site de prezentare pentru salon de tatuaje, cu galerie de lucrări, detalii despre igienă și programări directe pentru ședințe.">
+                            Site de prezentare pentru salon de tatuaje, cu galerie de lucrări, detalii despre igienă și
+                            programări directe pentru ședințe.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+
+                <a href="https://oldserj.github.io/Site-Prezentare-CABINET-STOMATOLOGIC-32/" target="_blank"
+                    rel="noopener noreferrer" class="product-card site-card">
+                    <div>
+                        <div class="card-top-row">
+                            <div class="product-symbol">&lt;/&gt;</div>
+                            <span class="card-index">19</span>
+                        </div>
+                        <div class="site-preview-frame">
+                            <img src="../media/cabinet-stomatologic.png" alt="Cabinet Stomatologic" loading="lazy">
+                        </div>
+                        <span class="site-card-tag" data-en="Medical" data-ro="Medical">Medical</span>
+                        <h3 data-en="Cabinet Stomatologic" data-ro="Cabinet Stomatologic">Cabinet Stomatologic</h3>
+                        <p data-en="Clean, trust-building dental clinic website featuring clear treatment details, team presentation, and streamlined appointment booking."
+                            data-ro="Site medical curat care inspiră încredere, cu detalii clare despre tratamente, prezentarea echipei și sistem rapid de programări.">
+                            Site medical curat care inspiră încredere, cu detalii clare despre tratamente, prezentarea
+                            echipei și sistem rapid de programări.</p>
+                    </div>
+                    <span class="product-cta" data-en="View Live Site ↗" data-ro="Vezi Site-ul Live ↗">Vezi Site-ul
+                        Live ↗</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="workflow-websites" class="stack-card stack-card--about about-section">
+            <div class="about-layout">
+                <div class="about-content">
+                    <h2 class="section-title" data-en="How We Build Websites" data-ro="Cum Lucrăm la Site-uri">Cum
+                        Lucrăm la Site-uri</h2>
+                    <p data-en="From Concept to Live Deployment — every site is planned around clear sections, responsive layouts, and direct contact or booking paths."
+                        data-ro="De la Structură la Publicare — fiecare site este gândit cu secțiuni clare, structură responsivă și căi directe de contact sau programare.">
+                        De la Structură la Publicare — fiecare site este gândit cu secțiuni clare, structură responsivă
+                        și căi directe de contact sau programare.</p>
+                </div>
+
+                <div class="team-pills">
+                    <div class="team-pill">
+                        <span class="pill-role" data-en="Discovery & Wireframe"
+                            data-ro="Analiză & Structură">Analiză &amp; Structură</span>
+                        <span class="pill-detail" data-en="Goals, sections & calls-to-action"
+                            data-ro="Obiective, secțiuni & butoane de acțiune">Obiective, secțiuni &amp; butoane de
+                            acțiune</span>
+                    </div>
+                    <div class="team-pill">
+                        <span class="pill-role" data-en="Front-End & Responsiveness"
+                            data-ro="Cod & Responsivitate">Cod &amp; Responsivitate</span>
+                        <span class="pill-detail" data-en="Semantic markup, styles & interactions"
+                            data-ro="Structură curată, stiluri adaptate & interacțiuni fluide">Structură curată,
+                            stiluri adaptate &amp; interacțiuni fluide</span>
+                    </div>
+                    <div class="team-pill">
+                        <span class="pill-role" data-en="Testing & Launch" data-ro="Testare & Lansare">Testare &amp;
+                            Lansare</span>
+                        <span class="pill-detail" data-en="Mobile layout, links & load performance"
+                            data-ro="Mobil, link-uri & viteză înainte de publicare">Mobil, link-uri &amp; viteză
+                            înainte de publicare</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="stack-card stack-card--contact contact-section">
+            <div class="contact-card-inner">
+                <div>
+                    <h2 data-en="Need a website for your business?" data-ro="Ai nevoie de un site pentru afacerea ta?">
+                        Ai nevoie de un site pentru afacerea ta?</h2>
+                    <p class="contact-sub" data-en="Reach out directly by phone, WhatsApp, or email."
+                        data-ro="Contactează-ne direct prin telefon, WhatsApp sau email.">Contactează-ne direct prin
+                        telefon, WhatsApp sau email.</p>
+                </div>
+                <div class="contact-actions-col">
+                    <div class="contact-buttons">
+                        <a href="tel:0745171506" class="btn btn-primary" data-en="📞 Call now: 0745 171 506"
+                            data-ro="📞 Sună acum: 0745 171 506">📞 Sună acum: 0745 171 506</a>
+                        <a href="https://wa.me/40745171506" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-secondary" data-en="💬 Message on WhatsApp"
+                            data-ro="💬 Scrie pe WhatsApp">💬 Scrie pe WhatsApp</a>
+                    </div>
+                    <p class="email-text"
+                        data-en="Or send us an email at: <br> <a href='mailto:office.sasmartsolution@gmail.com'>office.sasmartsolution@gmail.com</a>"
+                        data-ro="Sau trimite-ne un email la: <br> <a href='mailto:office.sasmartsolution@gmail.com'>office.sasmartsolution@gmail.com</a>">
+                        Sau trimite-ne un email la: <br> <a
+                            href="mailto:office.sasmartsolution@gmail.com">office.sasmartsolution@gmail.com</a></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
 
     <footer>
         <p data-en="&copy; 2026 S&A Smart Solution. All rights reserved."
-            data-ro="&copy; 2026 S&A Smart Solution. Toate drepturile rezervate.">&copy; 2026 S&A Smart Solution. Toate
+            data-ro="&copy; 2026 S&A Smart Solution. Toate drepturile rezervate.">&copy; 2026 S&amp;A Smart Solution. Toate
             drepturile rezervate.</p>
     </footer>
 
-    <script src="../js/theme.js"></script>
     <script src="../js/lang.js"></script>
     <script src="../js/hamburger.js"></script>
     <script src="../js/reveal.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        (function () {
+            if (!window.gsap || !window.ScrollTrigger) return;
+            gsap.registerPlugin(ScrollTrigger);
+
+            gsap.utils.toArray('.stack-card').forEach((card) => {
+                gsap.fromTo(card,
+                    { y: 70, scale: 0.96, opacity: 0.35 },
+                    {
+                        y: 0,
+                        scale: 1,
+                        opacity: 1,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 92%',
+                            end: 'top 38%',
+                            scrub: 0.6
+                        }
+                    }
+                );
+            });
+        })();
+    </script>
 </body>
 
 </html>

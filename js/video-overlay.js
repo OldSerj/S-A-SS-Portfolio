@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
+    if (window.VideoOverlay) return;
+
     const overlay = document.createElement('div');
     overlay.className = 'video-overlay';
     overlay.setAttribute('role', 'dialog');
@@ -23,17 +25,20 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentItem = null;
 
     function open(item) {
+        if (!item) return;
         currentItem = item;
         const sourceUrl = item.blobUrl || item.src;
 
-        player.src = sourceUrl;
+        if (sourceUrl) {
+            player.src = sourceUrl;
+        }
         caption.textContent = item.title || '';
 
         overlay.classList.add('open');
         overlay.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
 
-        player.play().catch(() => { });
+        player.play().catch(() => {});
     }
 
     function close() {
@@ -56,12 +61,20 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateSourceIfActive(item) {
         if (currentItem && currentItem.index === item.index && item.blobUrl) {
             const wasPlaying = !player.paused;
-            const resumeTime = player.currentTime;
+            const resumeTime = player.currentTime || 0;
             player.src = item.blobUrl;
-            player.currentTime = resumeTime;
-            if (wasPlaying) {
-                player.play().catch(() => { });
-            }
+            player.addEventListener(
+                'loadedmetadata',
+                () => {
+                    try {
+                        player.currentTime = resumeTime;
+                    } catch (_) {}
+                    if (wasPlaying) {
+                        player.play().catch(() => {});
+                    }
+                },
+                { once: true }
+            );
         }
     }
 

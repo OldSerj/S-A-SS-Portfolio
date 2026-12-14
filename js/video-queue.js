@@ -2,29 +2,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const items = Array.from(document.querySelectorAll('[data-video-item]'));
     if (!items.length) return;
 
-    const videos = items.map((card, index) => {
-        const video = card.querySelector('.portfolio-video');
-        const playBtn = card.querySelector('.video-play-btn');
-        const badge = card.querySelector('.video-status-badge');
-        const titleEl = card.querySelector('h3');
-        const src = video.getAttribute('data-src');
+    const videos = items
+        .map((card, index) => {
+            const video = card.querySelector('.portfolio-video');
+            const playBtn = card.querySelector('.video-play-btn');
+            const badge = card.querySelector('.video-status-badge');
+            const titleEl = card.querySelector('h3');
+            const src = video ? video.getAttribute('data-src') : card.getAttribute('data-video-src');
 
-        video.src = `${src}#t=0.5`;
+            if (!src) return null;
 
-        return {
-            index,
-            card,
-            video,
-            playBtn,
-            badge,
-            src,
-            get title() {
-                return titleEl ? titleEl.textContent.trim() : '';
-            },
-            blobUrl: null,
-            status: 'pending'
-        };
-    });
+            if (video) {
+                video.src = `${src}#t=0.5`;
+            }
+
+            return {
+                index,
+                card,
+                video,
+                playBtn,
+                badge,
+                src,
+                get title() {
+                    return titleEl ? titleEl.textContent.trim() : '';
+                },
+                blobUrl: null,
+                status: 'pending'
+            };
+        })
+        .filter(Boolean);
+
+    if (!videos.length) return;
 
     const queue = videos.map((item) => item.index);
     let activeIndex = null;
@@ -50,9 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function pauseAllPreviews() {
         videos.forEach((other) => {
-            if (!other.video.paused) {
+            if (other.video && !other.video.paused) {
                 other.video.pause();
-                other.video.currentTime = 0.5;
+                try {
+                    other.video.currentTime = 0.5;
+                } catch (_) {}
             }
         });
     }
@@ -86,7 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 window.VideoOverlay.updateSourceIfActive(item);
             }
         } catch (err) {
-            if (err.name === 'AbortError') {
+            if (err && err.name === 'AbortError') {
                 item.status = 'pending';
                 if (!queue.includes(item.index)) {
                     queue.unshift(item.index);
@@ -144,14 +154,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     videos.forEach((item) => {
         item.card.addEventListener('mouseenter', () => {
+            if (!item.video) return;
             if (window.VideoOverlay && window.VideoOverlay.isOpenFor(item.index)) return;
             item.video.muted = true;
             item.video.play().catch(() => {});
         });
 
         item.card.addEventListener('mouseleave', () => {
+            if (!item.video) return;
             item.video.pause();
-            item.video.currentTime = 0.5;
+            try {
+                item.video.currentTime = 0.5;
+            } catch (_) {}
         });
 
         item.card.addEventListener('click', (e) => {
